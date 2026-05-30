@@ -28,16 +28,48 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    /* Fundo geral */
+    /* ── Fundo e texto base ── */
     .stApp { background-color: #0E1117; }
-
-    /* Sidebar */
-    section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0D1B2A 0%, #112240 100%);
-        border-right: 1px solid #1E3A5F;
+    .stApp, .stApp p, .stApp span, .stApp div,
+    .stApp label, .stApp li, .stApp td, .stApp th {
+        color: #E8EDF2;
     }
 
-    /* Cards de métricas */
+    /* ── Sidebar ── */
+    section[data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #0D1B2A 0%, #102035 100%);
+        border-right: 1px solid #1E3A5F;
+    }
+    /* Todos os textos da sidebar: labels de inputs, sliders, captions */
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] span,
+    section[data-testid="stSidebar"] div,
+    section[data-testid="stSidebar"] .stMarkdown {
+        color: #D6E4F0 !important;
+    }
+    /* Valores dentro dos inputs numéricos da sidebar */
+    section[data-testid="stSidebar"] input {
+        color: #FFFFFF !important;
+        background-color: #1A2E45 !important;
+        border-color: #2A4A6B !important;
+    }
+    /* Valor atual do slider */
+    section[data-testid="stSidebar"] [data-testid="stTickBarMin"],
+    section[data-testid="stSidebar"] [data-testid="stTickBarMax"] {
+        color: #A8C4DE !important;
+    }
+
+    /* ── Slider: trilho e thumb ── */
+    [data-testid="stSlider"] [role="slider"] {
+        background-color: #4FC3F7 !important;
+        border-color: #4FC3F7 !important;
+    }
+    [data-testid="stSlider"] > div > div > div > div {
+        background: #4FC3F7 !important;
+    }
+
+    /* ── Cards de métricas ── */
     div[data-testid="metric-container"] {
         background: #112240;
         border: 1px solid #1E3A5F;
@@ -49,21 +81,24 @@ st.markdown(
         transform: translateY(-2px);
         border-color: #4FC3F7;
     }
-
-    /* Labels e valores de métricas */
     div[data-testid="metric-container"] label {
-        color: #90CAF9 !important;
+        color: #7EC8E3 !important;
         font-size: 0.82rem !important;
         font-weight: 600 !important;
         letter-spacing: 0.05em;
     }
     div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
-        color: #E3F2FD !important;
+        color: #FFFFFF !important;
         font-size: 1.4rem !important;
         font-weight: 700 !important;
     }
+    div[data-testid="metric-container"] div[data-testid="stMetricDelta"] svg { display: none; }
+    div[data-testid="metric-container"] div[data-testid="stMetricDelta"] {
+        color: #63D68D !important;
+        font-weight: 600 !important;
+    }
 
-    /* Card do destaque (melhor investimento) */
+    /* ── Card destaque ── */
     .best-card {
         background: linear-gradient(135deg, #0D3B2E 0%, #1B5E3B 100%);
         border: 2px solid #4CAF50;
@@ -72,32 +107,37 @@ st.markdown(
         margin: 16px 0;
         box-shadow: 0 4px 24px rgba(76,175,80,0.2);
     }
-    .best-card h2 { color: #A5D6A7; margin: 0 0 4px 0; font-size: 1.1rem; }
-    .best-card h1 { color: #81C784; margin: 0; font-size: 2rem; font-weight: 800; }
-    .best-card p  { color: #C8E6C9; margin: 8px 0 0 0; font-size: 0.9rem; }
+    .best-card h2 { color: #B9F0C8; margin: 0 0 4px 0; font-size: 1.1rem; }
+    .best-card h1 { color: #6EE89A; margin: 0; font-size: 2rem; font-weight: 800; }
+    .best-card p  { color: #D4F5E0; margin: 8px 0 0 0; font-size: 0.9rem; }
 
-    /* Tabela */
+    /* ── Tabela ── */
     .stDataFrame { border-radius: 12px; overflow: hidden; }
     thead tr th {
         background: #112240 !important;
-        color: #90CAF9 !important;
+        color: #7EC8E3 !important;
         font-weight: 700 !important;
         border-bottom: 2px solid #1E3A5F !important;
     }
+    tbody tr td { color: #E8EDF2 !important; }
     tbody tr:hover td { background: #1A2E4A !important; }
 
-    /* Separadores */
+    /* ── Separadores ── */
     hr { border-color: #1E3A5F; }
 
-    /* Títulos da sidebar */
+    /* ── Títulos de seção da sidebar ── */
     .sidebar-title {
-        color: #4FC3F7;
+        color: #7EC8E3;
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         margin: 20px 0 8px 0;
     }
+
+    /* ── Títulos e texto do corpo principal ── */
+    h1, h2, h3 { color: #FFFFFF !important; }
+    .stMarkdown p { color: #D0DCE8; }
     </style>
     """,
     unsafe_allow_html=True,
