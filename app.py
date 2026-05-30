@@ -28,6 +28,12 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+    /* ── Remove header/toolbar do Streamlit ── */
+    header[data-testid="stHeader"] { display: none !important; }
+    #MainMenu { display: none !important; }
+    .stDeployButton { display: none !important; }
+    div[data-testid="stToolbar"] { display: none !important; }
+
     /* ── Fundo e texto base ── */
     .stApp { background-color: #0E1117; }
     .stApp, .stApp p, .stApp span, .stApp div,
@@ -166,7 +172,7 @@ with st.sidebar:
     ipca_anual = st.number_input("IPCA (% a.a.)", min_value=0.1, max_value=20.0, value=4.8, step=0.1) / 100
 
     st.markdown('<p class="sidebar-title">🏦 CDB</p>', unsafe_allow_html=True)
-    cdb_pct_cdi = st.slider("% do CDI", 80, 130, 110, key="cdb") / 100
+    cdb_pct_cdi = st.slider("% do CDI", 80, 130, 100, key="cdb") / 100
 
     st.markdown('<p class="sidebar-title">🏡 LCI / LCA</p>', unsafe_allow_html=True)
     lci_pct_cdi = st.slider("LCI — % do CDI", 70, 100, 90, key="lci") / 100
