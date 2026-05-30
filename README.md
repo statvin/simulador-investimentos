@@ -1,4 +1,4 @@
-# 📈 Simulador de Investimentos Brasileiros
+# 📈 Simulador de Investimentos - Renda Fixa
 
 App web interativo construído com **Python + Streamlit** que compara os principais investimentos de renda fixa do Brasil e projeta a evolução patrimonial ao longo do tempo — com cálculo correto de IR regressivo e rentabilidade real descontada pela inflação.
 
